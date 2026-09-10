@@ -76,6 +76,7 @@ The `settings` property (a `QuickshellSettings` object, read-only) is inherited 
 Here is a shell with a theme declared on `ShellRoot` and consumed by two windows.
 
 <BuildIt>
+
 ```qml
 import Quickshell
 
