@@ -68,6 +68,7 @@ The `import Quickshell` statement is the only one you must write. Everything els
 Split the shell from the previous chapter into three files.
 
 <BuildIt>
+
 ```qml
 // Theme.qml
 pragma Singleton
@@ -85,6 +86,7 @@ QtObject {
 Create a panel component file:
 
 <BuildIt>
+
 ```qml
 // Panel.qml
 import QtQuick
@@ -110,6 +112,7 @@ PanelWindow {
 And the root shell file:
 
 <BuildIt>
+
 ```qml
 // shell.qml
 import Quickshell
@@ -127,6 +130,7 @@ Notice that `Panel.qml` is used as `Panel {}` in `shell.qml` without any import 
 For components in subdirectories, use relative import paths.
 
 <BuildIt>
+
 ```qml
 // widgets/Clock.qml
 import QtQuick
