@@ -7,7 +7,7 @@ description: "Working with properties in QML — int, string, color, and custom 
 
 ## The Problem
 
-Every visual aspect of a QML object — its size, color, position, text, opacity — is controlled by properties. You've already used properties like `width`, `color`, and `text`. But properties in QML are more powerful than simple assignments: they can hold expressions that update automatically, they can be animated, and you can define your own.
+Every visual aspect of a QML object — its size, color, position, text, opacity — is controlled by properties. You've already used properties like `width`, `color`, and `text`. But properties in QML aren't simple variables. They're reactive: when a property changes, anything bound to it automatically updates.
 
 ## The Naive Approach
 
@@ -42,6 +42,7 @@ import QtQuick
 import QtQuick.Window
 
 Window {
+  id: window
   width: 400
   height: 300
   visible: true
@@ -59,7 +60,7 @@ Window {
     radius: 8
 
     Text {
-      text: parent.parent.greeting + " Count: " + parent.parent.count
+      text: window.greeting + " Count: " + window.count
       anchors.centerIn: parent
       color: "white"
       font.pixelSize: 18
@@ -92,7 +93,7 @@ Key property types shown here:
 
 - **`color`** — accepts named colors (`"white"`, `"red"`), hex codes (`"#4ecdc4"`), and `Qt.rgba()`.
 - **Expression bindings** — `color: count % 2 === 0 ? "#4ecdc4" : "#ff6b6b"` is not evaluated once. It re-evaluates every time `count` changes.
-- **Custom properties** — `property string greeting: "Hello!"` and `property int count: 0` are custom properties on the `Window`. They're accessible from any child via `parent.parent.propertyName`.
+- **Custom properties** — `property string greeting: "Hello!"` and `property int count: 0` are custom properties on the `Window`. They're accessible from any child by using the window's `id` (in this case, `window.greeting` and `window.count`).
 
 </BuildIt>
 
@@ -130,7 +131,7 @@ Rectangle {
 
 ## Under the Hood
 
-Each property in QML is backed by a C++ `Q_PROPERTY` in the underlying Qt type. When you write `color: "#ff6b6b"`, the QML engine calls `QObject::setProperty("color", QColor("#ff6b6b"))`. For expression bindings, the engine creates a hidden `QQmlBinding` object that monitors all dependencies — when a dependency's `NOTIFY` signal fires, the binding re-evaluates and calls the appropriate setter.
+Each property in QML is backed by a C++ `Q_PROPERTY` in the underlying Qt type. When you write `color: "#ff6b6b"`, the QML engine calls `QObject::setProperty("color", QColor("#ff6b6b"))`. For expressions like `color: count % 2 === 0 ? "#4ecdc4" : "#ff6b6b"`, it installs a binding that re-evaluates the expression whenever a dependency changes.
 
 Custom properties declared with `property` in QML create a new `Q_PROPERTY` on the fly, complete with a `NOTIFY` signal that other bindings can depend on.
 
@@ -138,7 +139,9 @@ Custom properties declared with `property` in QML create a new `Q_PROPERTY` on t
 
 **Using `=` instead of `:`.** In QML, property assignment uses the colon syntax (`property: value`), not equals. Using `=` is a syntax error.
 
-**Treating properties as strings when they have specific types.** `color: "red"` works because `color` accepts a string and converts it. But `font.pixelSize: "16"` will fail — `pixelSize` expects an `int`. Use unquoted numbers for numeric properties.
+**Treating properties as strings when they have specific types.** `color: "red"` works because `color` accepts a string and converts it. But `font.pixelSize: "16"` will fail — `pixelSize` expects an `int`.
+
+**Accessing Window properties from deeply nested children.** Use an explicit `id` on the Window and reference it directly (e.g., `window.greeting`) rather than relying on `parent.parent` traversal, which may not work reliably depending on the object hierarchy.
 
 </CommonMistake>
 
@@ -156,7 +159,7 @@ Add a `readonly property string statusMessage` that combines `greeting` and `cou
 Create a `property variant colors: ["#ff6b6b", "#4ecdc4", "#ffe66d", "#45b7d1"]` and make clicking cycle through the array instead of flipping between two colors.
 </ExerciseBlock>
 
-<Recap :points="['Properties are named, typed attributes that control object appearance and behavior', 'Expression bindings re-evaluate automatically when dependencies change', 'Custom properties use the property type name syntax', 'readonly properties are computed from bindings and cannot be assigned directly']" next-chapter="/part-1-qml/ids" />
+<Recap :points="['Properties are named, typed attributes that control object appearance and behavior', 'Expression bindings re-evaluate automatically when dependencies change', 'Custom properties declared with property are accessible throughout the object hierarchy', 'Use explicit ids to reference parent or ancestor properties reliably']" />
 
 <!--
 Sources verified for this chapter:
