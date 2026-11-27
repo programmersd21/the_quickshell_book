@@ -61,9 +61,6 @@ Rectangle {
   property int fontSize: 14
   property bool rounded: true
 
-  // Internal state
-  property bool private pressed: false
-
   // Signals
   signal clicked()
   signal pressed()
@@ -73,7 +70,7 @@ Rectangle {
   height: 40
   radius: rounded ? height / 2 : 4
   color: mouseArea.containsMouse ?
-    (pressed ? Qt.darker(hoverColor, 1.2) : hoverColor) : baseColor
+    (mouseArea.pressed ? Qt.darker(hoverColor, 1.2) : hoverColor) : baseColor
 
   Behavior on color {
     ColorAnimation { duration: 100 }
@@ -93,8 +90,8 @@ Rectangle {
     hoverEnabled: true
 
     onClicked: root.clicked()
-    onPressed: { root.pressed = true; root.pressed() }
-    onReleased: { root.pressed = false; root.released() }
+    onPressed: root.pressed()
+    onReleased: root.released()
   }
 }
 ```
@@ -165,7 +162,7 @@ The component pattern:
 
 1. **File = Type.** `StyledButton.qml` becomes the `StyledButton` type. The filename must start with a capital letter.
 2. **Properties are the API.** `property string text`, `property color baseColor`, etc. define how users customize the component.
-3. **Internal state is private.** `property bool private pressed` — the `private` keyword prevents external access.
+3. **Keep implementation state internal.** QML does not support a `private` property modifier. This example reads the built-in `MouseArea.pressed` state directly instead of declaring a duplicate property.
 4. **Signals for actions.** `signal clicked()`, `signal pressed()`, `signal released()` let users respond to events.
 5. **Root object is the component.** Whatever the root object is (here `Rectangle`), that's what gets instantiated. Its properties and children are internal.
 
