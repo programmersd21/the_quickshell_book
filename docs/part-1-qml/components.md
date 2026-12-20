@@ -221,6 +221,8 @@ Now you have a hierarchy: `IconButton` uses `StyledButton`, which uses `Rectangl
 
 **Using the component file's own name inside itself.** `StyledButton.qml` cannot contain `StyledButton { }` — that would be a recursive definition. Instead, use `id: root`.
 
+**Assigning to the component's own public property.** If a component sets one of its own public properties from inside, for example `checked = !checked` in a click handler, it destroys any binding that the code using the component put on that property (see [Property Bindings](/part-1-qml/property-bindings)). The property stops following its source, without a warning. Let state come in through properties and requests go out through signals: instead of assigning, the component emits a signal such as `toggled(!checked)`, the code using it updates its own value in the signal handler, and the binding brings the new value back in. Toggling itself is still a valid design: it keeps the component self-contained, and it works as long as the code using it only sets a starting value (`checked: true`) and reacts to `toggled` instead of binding `checked`. Choose one deliberately and say which in the component's documentation.
+
 **Over-exposing internal details.** If a component's internal structure leaks (e.g., exposing the `MouseArea` as a property), users become dependent on internals that might change. Keep the API narrow: properties + signals.
 
 **Not using a `default property` for children.** If you want `StyledButton { Text { } }` to add children, declare `default property alias contentItem: innerItem.data`. This is advanced but important for container components.
@@ -240,7 +242,7 @@ Create a `LabeledValue` component that shows a label above a value. Properties: 
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="2">
-Build a `ToggleSwitch` component. Properties: `checked` (bool), `onColor`, `offColor`. Signals: `toggled(bool checked)`. The switch should animate between on and off positions.
+Build a `ToggleSwitch` component. Properties: `checked` (bool), `onColor`, `offColor`. Signals: `toggled(bool checked)`. The switch should animate between on and off positions. Decide whether the switch toggles itself or leaves `checked` to the code using it (see Common Mistakes above).
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="3">
