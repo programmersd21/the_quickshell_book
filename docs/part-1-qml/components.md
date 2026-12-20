@@ -130,6 +130,7 @@ Window {
     StyledButton {
       text: "Small"
       width: 80; height: 28
+      anchors.horizontalCenter: parent.horizontalCenter
       fontSize: 12
       rounded: false
       onClicked: status.text = "Small clicked"
