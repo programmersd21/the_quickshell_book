@@ -50,6 +50,8 @@ qml6 hello.qml
 
 A window appears, 320 by 240 pixels, titled "Hello World," with the text centered inside.
 
+`qml6` doesn't hot-reload: Quickshell's hot reload, introduced in Part 0, only applies to files run through Quickshell. To get it here too, run the same file with `qs -p hello.qml`. It reloads on every save; the window closes and reopens each time, which is expected.
+
 <BuildIt>
 
 Line by line:
