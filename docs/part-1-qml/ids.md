@@ -157,7 +157,7 @@ Make `bottomBox`'s width bind to `leftBox.width + rightBox.width + 20` (the 20 i
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="3">
-Create a circle (`Rectangle` with `radius: width / 2`) that always stays centered between `leftBox` and `rightBox`, regardless of their positions. Use IDs and mathematical bindings.
+Create a circle (`Rectangle` with `radius: width / 2`) that always stays centered in the gap between `leftBox` and `rightBox`, regardless of their positions and widths. Use IDs and mathematical bindings.
 </ExerciseBlock>
 
 <Recap :points="['IDs provide direct, stable references to any object in a QML file', 'IDs are file-scoped, unique, and created at compile time', 'Use IDs instead of parent chains for robust object references', 'IDs work in both declarative bindings and imperative JavaScript']" next-chapter="/part-1-qml/anchors" />
