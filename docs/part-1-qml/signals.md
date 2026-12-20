@@ -228,7 +228,7 @@ box1.clicked.disconnect(handler)
 
 ## Let's Improve It
 
-Signals can also carry *any* type using `var`:
+Signals can also carry *any* type using `var`. The snippet below is a standalone illustration, not an extension of `ClickBox`: `tempDisplay` and `humDisplay` stand for two `Text` elements elsewhere in a file.
 
 ```qml
 signal dataReceived(var payload)
