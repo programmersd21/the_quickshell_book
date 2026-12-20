@@ -81,10 +81,10 @@ Errors from invalid QML syntax or missing imports will appear here as you work.
 
 ## Project Structure
 
-As you follow along with this book, you'll create files in two locations:
+As you follow along with this book, you'll work with two locations:
 
 - **`~/.config/quickshell/`** — where your actual shell configs live
-- **`examples/`** — inside the book's repository, one folder per chapter
+- **`examples/`** — inside the book's repository: finished example code for selected chapters, to compare with your own. The folders are numbered by topic, not by chapter number.
 
 For now, create a sandbox directory to experiment with:
 
