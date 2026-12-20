@@ -96,6 +96,8 @@ Rectangle {
 }
 ```
 
+Two things here are new: `Qt.darker(color, factor)` returns a darker version of a colour (brightness divided by `factor`), and `Behavior on color { ColorAnimation { duration: 100 } }` makes every change to `color` fade over 100 ms instead of jumping. Animations get [their own chapter](/part-1-qml/animations) later; for now you can treat these lines as decoration.
+
 Now use it:
 
 ```qml
