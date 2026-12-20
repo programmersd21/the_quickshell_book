@@ -190,7 +190,7 @@ Add a fourth rectangle to the first example. Position it at `x: 20; y: 80` with 
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="2">
-Modify the interactive example so clicking the box cycles through three colors: teal → red → gold → back to teal.
+Modify the interactive example so that clicking the box once cycles through three colors: teal → red → gold → back to teal.
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="3">
