@@ -16,17 +16,17 @@ Inline everything, every time:
 ```qml
 Rectangle {
   width: 100; height: 36; radius: 6
-  color: mouseArea.containsMouse ? "#45b7d1" : "#4ecdc4"
+  color: mouseArea1.containsMouse ? "#45b7d1" : "#4ecdc4"
   Text { text: "Button 1"; anchors.centerIn: parent; color: "white" }
-  MouseArea { anchors.fill: parent; onClicked: { /* action */ } }
+  MouseArea { id: mouseArea1; anchors.fill: parent; hoverEnabled: true; onClicked: { /* action */ } }
 }
 
 // Later, elsewhere:
 Rectangle {
   width: 100; height: 36; radius: 6
-  color: mouseArea.containsMouse ? "#45b7d1" : "#4ecdc4"
+  color: mouseArea2.containsMouse ? "#45b7d1" : "#4ecdc4"
   Text { text: "Button 2"; anchors.centerIn: parent; color: "white" }
-  MouseArea { anchors.fill: parent; onClicked: { /* different action */ } }
+  MouseArea { id: mouseArea2; anchors.fill: parent; hoverEnabled: true; onClicked: { /* different action */ } }
 }
 ```
 
