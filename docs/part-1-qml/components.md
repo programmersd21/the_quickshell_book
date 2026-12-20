@@ -223,7 +223,7 @@ Now you have a hierarchy: `IconButton` uses `StyledButton`, which uses `Rectangl
 
 **Over-exposing internal details.** If a component's internal structure leaks (e.g., exposing the `MouseArea` as a property), users become dependent on internals that might change. Keep the API narrow: properties + signals.
 
-**Not using a `default property` for children.** If you want `StyledButton { Text { } }` to add children, declare `default property alias contentItem: innerItem.data`. This is advanced but important for container components.
+**Children landing next to the internals.** Children you put inside `StyledButton { }` become children of its root object, alongside its own `Text` and `MouseArea`. If a component is meant to hold content somewhere specific (say, a card's content area), declare `default property alias contentData: contentArea.data`, where `contentArea` is the inner item that should receive them. This is advanced but important for container components.
 
 </CommonMistake>
 
