@@ -177,6 +177,7 @@ Components can compose other components:
 import QtQuick
 
 Item {
+  id: root
   property string text: ""
   property string icon: ""
   property color color: "#4ecdc4"
@@ -187,8 +188,9 @@ Item {
 
   StyledButton {
     anchors.fill: parent
-    baseColor: parent.color
-    onClicked: parent.clicked()
+    text: ""                  // the Row below shows the label instead
+    baseColor: root.color
+    onClicked: root.clicked()
 
     Row {
       anchors.centerIn: parent
@@ -196,7 +198,7 @@ Item {
 
       Text {
         id: iconText
-        text: parent.parent.icon
+        text: root.icon
         font.pixelSize: 16
         color: "white"
         visible: text !== ""
@@ -204,7 +206,7 @@ Item {
 
       Text {
         id: labelText
-        text: parent.parent.text
+        text: root.text
         font.pixelSize: 14
         font.bold: true
         color: "white"
