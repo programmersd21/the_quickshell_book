@@ -215,7 +215,103 @@ Item {
 }
 ```
 
-Now you have a hierarchy: `IconButton` uses `StyledButton`, which uses `Rectangle`, `Text`, and `MouseArea`. Each layer adds value without reimplementing the lower layer.
+Now you have a simple hierarchy: `IconButton` uses `StyledButton`, which uses `Rectangle`, `Text`, and `MouseArea`.
+
+### Container components
+
+`IconButton` wraps `StyledButton` in an `Item` and re-declares `text`, `color` and `clicked`, which `StyledButton` already has. This is perfectly valid. However, each layer should ideally add value without reimplementing the lower layer. So how can we avoid this unnecessary duplication?
+
+Instead of wrapping `StyledButton`, `IconButton` can *extend* it: if `StyledButton { }` is declared as the root object of `IconButton.qml`, then `IconButton` *is* a `StyledButton`, with all of its properties and signals. There is a snag, though. Anything you nest inside `StyledButton { }` becomes a child of its root `Rectangle`, next to the built-in label. `IconButton`'s row of icon and label would sit on top of that label, and the text would show twice.
+
+So `StyledButton` first needs a place for nested content, a *slot*. Two property features make one.
+
+**Default properties.** When you nest an object without a `name:` in front of it, QML puts it in the parent type's *default property*. For any `Item` that is `data`, everything nested inside it. These two are the same:
+
+```qml
+Rectangle {
+  Text { text: "hi" }
+}
+
+Rectangle {
+  data: [ Text { text: "hi" } ]
+}
+```
+
+Marking one of your own properties `default` changes where unnamed children go. Note that **a type can have only one default property**, so it decides where *all* unnamed children go.
+
+**Property aliases.** `property alias name: target` doesn't create a new property with its own storage. It makes `name` a second name for `target`: reading the alias reads the target, and setting it sets the target. Aliases are also how a component exposes one part of its internals without exposing the whole object.
+
+Together, `default property alias contentData: slot.data` sends every unnamed child into the `data` of an inner item called `slot`. Let's see it in practice on our `StyledButton`:
+
+```qml
+// StyledButton.qml (changes only)
+Rectangle {
+  id: root
+
+  // ...existing properties...
+
+  // Nested children go into the slot below, not onto the root
+  // contentData is the conventional name Qt's own containers use
+  default property alias contentData: slot.data
+
+  // ...
+
+  Text {
+    // ...existing text properties...
+    visible: slot.children.length === 0   // hide the label when content is supplied
+  }
+
+  Item {
+    id: slot
+    anchors.fill: parent
+  }
+
+  MouseArea {
+    // ...unchanged...
+  }
+}
+```
+
+Inside `StyledButton.qml` itself, the `Text`, the slot and the `MouseArea` still become children of the `Rectangle`: the new default only applies where `StyledButton` is *used*. A plain `StyledButton { text: "OK" }` is unchanged, because its slot is empty and its own label shows.
+
+With the slot in place, `IconButton` can extend `StyledButton`:
+
+```qml
+// IconButton.qml
+import QtQuick
+
+StyledButton {
+  id: root
+  property string icon: ""
+
+  width: row.width + 20
+
+  Row {                      // no property name: goes into StyledButton's slot
+    id: row
+    anchors.centerIn: parent
+    spacing: 6
+
+    Text {
+      text: root.icon
+      font.pixelSize: root.fontSize
+      color: root.textColor
+      visible: text !== ""
+    }
+
+    Text {
+      text: root.text
+      font.pixelSize: root.fontSize
+      font.bold: true
+      color: root.textColor
+      visible: text !== ""
+    }
+  }
+}
+```
+
+`IconButton { text: "Save"; icon: "💾" }` shows the icon and the label once. Because `IconButton` *is* a `StyledButton`, `baseColor`, `textColor`, `fontSize` and `clicked` all work on it without being re-declared. Both files have an `id: root`; that's fine, because an id only exists in the file it's written in.
+
+If a component needs more than one slot, for example a footer as well as the content area, only one of them can be the default. Each other slot gets a named alias, which users assign explicitly: `footer: [ Text { ... } ]`.
 
 <CommonMistake>
 
