@@ -340,7 +340,7 @@ Build a `ToggleSwitch` component. Properties: `checked` (bool), `onColor`, `offC
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="3">
-Create a `Card` component that has a header area, content area, and footer area using `default property`. The card should have a shadow effect (use nested rectangles with opacity) and rounded corners.
+Create a `Card` component with a header, content area and footer. Children nested inside `Card { }` should go into the content area (`default property alias`); the header and footer take their content through named alias properties. The card should have a shadow effect (use nested rectangles with opacity) and rounded corners.
 </ExerciseBlock>
 
 <Recap :points="['A component is a .qml file whose filename becomes a reusable type', 'Properties define the public API; internal implementation is encapsulated', 'Components can nest and compose other components', 'Keep the API narrow — expose only what users need to configure']" next-chapter="/part-1-qml/models-and-delegates" />
