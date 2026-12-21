@@ -164,7 +164,9 @@ The component pattern:
 2. **Properties are the API.** `property string text`, `property color baseColor`, etc. define how users customize the component.
 3. **Keep implementation state internal.** QML does not support a `private` property modifier. This example reads the built-in `MouseArea.pressed` state directly instead of declaring a duplicate property.
 4. **Signals for actions.** `signal clicked()`, `signal pressed()`, `signal released()` let users respond to events.
-5. **Root object is the component.** Whatever the root object is (here `Rectangle`), that's what gets instantiated. Its properties and children are internal.
+5. **Root object is the component.** Whatever the root object is (e.g. `Rectangle` for our `StyledButton`), that's what gets instantiated. Its children are internal (their ids are not visible outside the file), but **all of the root's properties are public**, including the inherited ones like `width`, `color` and `border`. Writing `StyledButton { color: "red" }`, for example, replaces the hover binding on the root's `color`. So choose the root type deliberately: `Rectangle` if the component is a visible box, `Item` as a neutral container, or a layout (`Row`, `Column`) only if the component *is* that layout.
+
+   Of these, only layouts size themselves from their children; `Item` and `Rectangle` don't. With a wrapping root object this is easy to forget, so remember to set `width` and `height` on your root if needed, as `IconButton` does below.
 
 </BuildIt>
 
