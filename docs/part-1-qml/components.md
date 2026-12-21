@@ -261,18 +261,18 @@ Rectangle {
     visible: slot.children.length === 0   // hide the label when content is supplied
   }
 
-  Item {
-    id: slot
-    anchors.fill: parent
-  }
-
   MouseArea {
     // ...unchanged...
+  }
+
+  Item {                     // last, so interactive content sits above the MouseArea
+    id: slot
+    anchors.fill: parent
   }
 }
 ```
 
-Inside `StyledButton.qml` itself, the `Text`, the slot and the `MouseArea` still become children of the `Rectangle`: the new default only applies where `StyledButton` is *used*. A plain `StyledButton { text: "OK" }` is unchanged, because its slot is empty and its own label shows.
+Inside `StyledButton.qml` itself, the `Text`, the `MouseArea` and the slot still become children of the `Rectangle`: the new default only applies where `StyledButton` is *used*. A plain `StyledButton { text: "OK" }` is unchanged, because its slot is empty and its own label shows.
 
 With the slot in place, `IconButton` can extend `StyledButton`:
 
@@ -309,7 +309,9 @@ StyledButton {
 }
 ```
 
-`IconButton { text: "Save"; icon: "💾" }` shows the icon and the label once. Because `IconButton` *is* a `StyledButton`, `baseColor`, `textColor`, `fontSize` and `clicked` all work on it without being re-declared. Both files have an `id: root`; that's fine, because an id only exists in the file it's written in.
+`IconButton { text: "Save"; icon: "💾" }` shows the icon and the label once. Because `IconButton` *is* a `StyledButton`, `baseColor`, `textColor`, `fontSize` and `clicked` all work on it without being re-declared. Note that `IconButton` no longer has its own `color`: `color` is now the root `Rectangle`'s, and setting it replaces the hover binding. Use `baseColor` instead.
+
+Both files have an `id: root`; that's fine, because an id only exists in the file it's written in.
 
 If a component needs more than one slot, for example a footer as well as the content area, only one of them can be the default. Each other slot gets a named alias, which users assign explicitly: `footer: [ Text { ... } ]`.
 
