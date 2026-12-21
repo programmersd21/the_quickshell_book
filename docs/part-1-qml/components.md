@@ -242,7 +242,7 @@ Create a `LabeledValue` component that shows a label above a value. Properties: 
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="2">
-Build a `ToggleSwitch` component. Properties: `checked` (bool), `onColor`, `offColor`. Signals: `toggled(bool checked)`. The switch should animate between on and off positions. Decide whether the switch toggles itself or leaves `checked` to the code using it (see Common Mistakes above).
+Build a `ToggleSwitch` component. Properties: `checked` (bool), `onColor`, `offColor`. Signals: `toggled(bool checked)`. The switch should animate between on and off positions. Decide whether the switch toggles itself or leaves `checked` to the code using it (see Common Mistakes above). Hint: animate the knob's `x` the same way `StyledButton` animates its colour, with `Behavior on x { NumberAnimation { duration: 150 } }`. Don't anchor the knob horizontally; anchors override `x`.
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="3">
