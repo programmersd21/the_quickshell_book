@@ -17,7 +17,7 @@ Open `http://localhost:5173` in your browser.
 
 ## Examples
 
-Each chapter comes with runnable QML examples in the [`examples/`](./examples) directory:
+Selected chapters come with runnable QML examples in the [`examples/`](./examples) directory:
 
 | Directory | Topic | Run With |
 |---|---|---|
@@ -52,7 +52,7 @@ npm run build   # static output to docs/.vitepress/dist
 docs/              # Book content (Markdown)
   .vitepress/      # VitePress configuration and custom theme
   public/          # Static assets (images, favicon)
-examples/          # Runnable QML examples by chapter
+examples/          # Runnable QML examples, numbered by topic
 scripts/           # Utility scripts
 public/            # Source assets (favicon, banner)
 ```

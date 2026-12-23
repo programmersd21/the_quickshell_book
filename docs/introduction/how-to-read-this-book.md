@@ -15,7 +15,7 @@ This book is designed to be read *in order*, cover to cover, at least for the fi
 
 Each chapter builds on the last. Part I assumes you've read Part 0. Part III assumes you've read Parts I and II. The projects at the end of each major section explicitly reference concepts and components from earlier chapters.
 
-That said: when you finish a chapter, don't just nod and move on. Open the matching example in `examples/`, run it, change something, break it, fix it. The exercises at the end of each chapter are designed to make you think, not just repeat.
+That said: when you finish a chapter, don't just nod and move on. If it has a matching example in `examples/`, open it, run it, change something, break it, fix it. The exercises at the end of each chapter are designed to make you think, not just repeat.
 
 ## Chapter Structure
 
@@ -38,17 +38,17 @@ You can skip sections, but you'll learn more if you read them in order.
 
 ## Examples Directory
 
-Every chapter that teaches a concept has a matching folder in `examples/`:
+Selected chapters have a matching folder in `examples/`:
 
 ```
 examples/
 ├── 001-hello-world/
-├── 002-properties/
-├── 003-anchors/
+├── 002-objects/
+├── 003-properties/
 ...
 ```
 
-Each folder contains a self-contained, runnable QML file plus a README explaining how to run it. The numbering matches the teaching order, so `examples/001-hello-world/` corresponds to Part I's "Hello World" chapter.
+Each folder contains a self-contained, runnable QML file plus a README explaining how to run it. The folders are numbered by topic, not by chapter number: `examples/006-components/` goes with Part I's "Components" chapter. Some folders cover several chapters; the Part IV widget chapters, for example, share `examples/040-widgets/`.
 
 To run an example:
 
@@ -87,7 +87,7 @@ This book targets **Quickshell 0.x** (the current series) and **Qt 6.7+**. If yo
 
 Turn the page to Part 0, where we'll cover the desktop fundamentals you need before writing a single line of QML.
 
-<Recap :points="['Read the book linearly — each chapter builds on the last', 'Run and experiment with the examples after every chapter', 'Do at least the ⭐ exercise before moving on', 'Mermaid diagrams are interactive supplements, not replacements for the text', 'The book targets Quickshell 0.x and Qt 6.7+']" next-chapter="/part-0-fundamentals/what-is-a-desktop-shell" />
+<Recap :points="['Read the book linearly — each chapter builds on the last', 'Run and experiment with the example when a chapter has one', 'Do at least the ⭐ exercise before moving on', 'Mermaid diagrams are interactive supplements, not replacements for the text', 'The book targets Quickshell 0.x and Qt 6.7+']" next-chapter="/part-0-fundamentals/what-is-a-desktop-shell" />
 
 <!--
 Sources verified for this chapter:
