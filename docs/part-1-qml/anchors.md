@@ -191,7 +191,7 @@ Rectangle {
 
 **Conflicting anchors.** You can't anchor both `left` and `right` to different objects if those objects are at fixed positions — you'll get a conflict. If you set `anchors.fill: parent`, don't also set `anchors.left: otherObject`.
 
-**`anchors.margins` and side margins only work with anchors.** A margin is the space between an anchored side and what it's anchored to, so unlike a CSS margin it does nothing on its own. `anchors.margins: 10` adds 10px to every side that is anchored; use `leftMargin`, `rightMargin`, etc. for per-side control. `anchors.leftMargin: 10` only has an effect together with `anchors.left`; without it, it is silently ignored, and QML prints no warning.
+**`anchors.margins` and side margins only work with anchors.** A margin is the space between an anchored side and what it's anchored to, so unlike a CSS margin it does nothing on its own. `anchors.margins: 10` adds 10px to every side that is anchored; use `leftMargin`, `rightMargin`, etc. for per-side control. `anchors.leftMargin: 10` only has an effect when the left side is anchored, by `anchors.left` or by `anchors.fill`; otherwise it is silently ignored, and QML prints no warning.
 
 **Over-anchoring.** You rarely need all four anchors. Often two are enough: `anchors.left: parent.left; anchors.right: parent.right` plus a `height` or `anchors.top/anchors.bottom`.
 
