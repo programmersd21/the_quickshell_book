@@ -283,6 +283,7 @@ import QtQuick
 StyledButton {
   id: root
   property string icon: ""
+  text: ""                   // StyledButton's default is "Button"; no label unless set
 
   width: row.width + 20
 
