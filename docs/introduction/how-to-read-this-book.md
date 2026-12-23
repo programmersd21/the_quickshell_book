@@ -48,7 +48,7 @@ examples/
 ...
 ```
 
-Each folder contains a self-contained, runnable QML file plus a README explaining how to run it. The folders are numbered by topic, not by chapter number, so look for the folder named after the chapter's topic: `examples/006-components/` goes with Part I's "Components" chapter.
+Each folder contains a self-contained, runnable QML file plus a README explaining how to run it. The folders are numbered by topic, not by chapter number: `examples/006-components/` goes with Part I's "Components" chapter. Some folders cover several chapters; the Part IV widget chapters, for example, share `examples/040-widgets/`.
 
 To run an example:
 
