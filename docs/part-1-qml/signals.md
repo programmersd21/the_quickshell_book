@@ -266,7 +266,7 @@ The `connect()` method wires the signal to any compatible callable (a JavaScript
 ## Exercises
 
 <ExerciseBlock :difficulty="1">
-Add a `signal rightClicked(string label)` to `ClickBox` that fires on right-click. Handle it in the main file to show a context menu message.
+Add a `signal rightClicked(string label)` to `ClickBox` that fires on right-click. Handle it in the main file by showing a message in the `status` text. (Hint: a `MouseArea` only reacts to the left button unless you set `acceptedButtons`. Accept both buttons with `Qt.LeftButton | Qt.RightButton`, so left clicks keep working, and check `mouse.button` in `onClicked`, so a right-click doesn't also emit `clicked`.)
 </ExerciseBlock>
 
 <ExerciseBlock :difficulty="2">
