@@ -195,6 +195,8 @@ Rectangle {
 
 **Over-anchoring.** You rarely need all four anchors. Often two are enough: `anchors.left: parent.left; anchors.right: parent.right` plus a `height` or `anchors.top/anchors.bottom`.
 
+**Mixing anchors and `x`/`y`.** A horizontal anchor (`left`, `right`, `horizontalCenter`, `fill`, `centerIn`) overrides `x`, and a vertical one (`top`, `bottom`, `verticalCenter`, `fill`, `centerIn`) overrides `y`. QML doesn't warn you; the `x` or `y` is simply ignored. If you want to move or animate an item along an axis, don't anchor it on that axis. Anchoring the other axis is fine, e.g. `anchors.verticalCenter: parent.verticalCenter` with a changing `x`.
+
 </CommonMistake>
 
 ## Under the Hood
