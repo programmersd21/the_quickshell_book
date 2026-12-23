@@ -153,6 +153,10 @@ anchors.top: parent.top
 
 The grouped form is preferred for readability when setting multiple anchors.
 
+This *group notation* isn't specific to `anchors`; it works for any grouped property. The header's `font.pixelSize` and `font.bold` above could also be written as `font { pixelSize: 18; bold: true }`, and later chapters use `border { width: 1; color: "#ccc" }`.
+
+Note that there is no colon after the group name. `font: { pixelSize: 18 }` looks like a JavaScript object, but QML reads the braces as a block of JavaScript whose result is assigned to `font` as a whole, so that would fail. For `font` you would get a warning and the font would keep its defaults, and the same mistake with border would stop the whole file from loading ('border is a read-only property').
+
 Key anchor relationships:
 
 - **`header.bottom`** — the bottom of header. `sidebar`'s `top` is attached here, so sidebar starts right below header.
