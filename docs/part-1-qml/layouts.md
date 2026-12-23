@@ -228,6 +228,24 @@ Window {
 
 **Forgetting `width` on items inside a `Column`.** A `Column` gives its children their requested `width`. If you don't set `width`, the child may collapse to zero. Use `width: parent.width` to fill the column.
 
+**Anchoring a child of a `Row` or `Column` along the layout's direction.** A `Row` places its children horizontally, so a child can't also be anchored horizontally: `left`, `right`, `horizontalCenter`, `fill` and `centerIn` are off limits. Vertical anchors such as `verticalCenter` are fine. For a `Column` it's the other way round. Break the rule and the layout prints a warning ("Row will not function") and stops working properly. This easily happens when you try to make a whole row clickable with the familiar `MouseArea { anchors.fill: parent }`: the row ends up 0 pixels wide, and so does the `MouseArea`. Instead, put the row and the `MouseArea` side by side in an `Item`:
+
+```qml
+Item {
+  width: row.width     // an Item doesn't size itself from its children
+  height: row.height
+
+  Row {
+    id: row
+    // ...
+  }
+
+  MouseArea {
+    anchors.fill: parent   // fills the Item, and so covers the whole row
+  }
+}
+```
+
 **Confusing `QtQuick` layouts with `QtQuick.Layouts`.** `Row` and `Column` come from `QtQuick` and are always available after `import QtQuick`. `RowLayout` and `ColumnLayout` come from `QtQuick.Layouts` and need a separate import.
 
 </CommonMistake>
